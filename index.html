@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Lineage</title>
+<link rel="stylesheet" href="style.css">
+<!-- SheetJS (bundled locally, no CDN / internet needed). Must load before app.js. -->
+<script src="vendor/xlsx.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><span id="apptitle">Data Lineage</span> <span class="proj" id="projname"></span></h1>
+    <div class="instr">
+      <span><b>Hover</b> a node for details</span><span class="dot">•</span>
+      <span><b>Click</b> to trace its full lineage (upstream + downstream)</span><span class="dot">•</span>
+      <span><b>Drag</b> to pan the canvas</span><span class="dot">•</span>
+      <span><b>Zoom</b> with +/− or Ctrl/⌘ + scroll</span><span class="dot">•</span>
+      <span>Click empty space to clear</span>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <span class="sub" id="selinfo">Click any node to trace its full lineage</span>
+  <button class="btn" id="zoomout">−</button>
+  <button class="btn" id="zoomin">+</button>
+  <button class="btn" id="reset">Reset view</button>
+</header>
+
+<div id="stage">
+  <div id="canvas">
+    <svg id="edges">
+      <defs>
+        <marker id="arrow" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L12 6 L0 12 z"/></marker>
+        <marker id="arrowHL" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M0 0 L12 6 L0 12 z"/></marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<div id="tip"></div>
+<div id="err"></div>
+
+<div id="legend">
+  <span class="lbl">Legend</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--t-table);border-radius:4px;background:#132430"></span> Database table</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--t-parquet);border-radius:4px;background:#241f10"></span> Parquet file</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--t-csv);border-radius:4px;background:#12241a"></span> CSV / Excel file</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--t-endpoint);border-radius:4px;background:#2a1616"></span> Endpoint (API)</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--pipe);border-radius:9px 2px 9px 2px;background:#241a40"></span> Pipeline</span>
+  <span class="lgroup"><span class="sh" style="border-color:var(--dash);border-radius:4px;background:#2c1526"></span> Dashboard</span>
+</div>
+
+<!-- App logic: reads data_lineage_template.xlsx at runtime and renders the graph. -->
+<script src="app.js"></script>
+</body>
+</html>
